@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "checks": {
+    "foreign_keys": true,
+    "sqlite_integrity": true,
+    "four_source_variants": true,
+    "positive_batch_capacities": true,
+    "valid_recurring_releases": true,
+    "valid_engineering_releases": true,
+    "source_hashes": true,
+    "expected_experiment_count": true,
+    "occupancy_bounds": true,
+    "completion_bounds": true,
+    "all_runs_have_kpis": true,
+    "release_count_reconciliation": true,
+    "end_wip_reconciliation": true,
+    "csv_rows_capacity.csv": true,
+    "csv_rows_run_kpis.csv": true,
+    "csv_rows_equipment_kpis.csv": true,
+    "csv_rows_lots.csv": true,
+    "csv_rows_runs.csv": true,
+    "csv_rows_wip_daily.csv": true
+  },
+  "counts": {
+    "source_row": 398356,
+    "tool_group": 424,
+    "route_step": 12094,
+    "engineering_release": 50158,
+    "run": 15,
+    "lot_result": 111444
+  }
+}

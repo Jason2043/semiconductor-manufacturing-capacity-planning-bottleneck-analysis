@@ -1,0 +1,49 @@
+// Create each measure separately. Names match the queries in queries.pq.
+// Run-level comparison measures average replications rather than summing them.
+
+Throughput Wafers per Week = AVERAGE(RunKpis[throughput_wafers_week])
+
+Completed Lots per Replication = AVERAGE(RunKpis[completed_lots])
+
+Cycle Time Days =
+DIVIDE(
+    SUMX(RunKpis, RunKpis[cycle_time_days] * RunKpis[completed_lots]),
+    SUM(RunKpis[completed_lots])
+)
+
+Mean Daily WIP Lots = AVERAGE(RunKpis[mean_daily_wip_lots])
+
+Effective Occupancy =
+DIVIDE(
+    SUM(Equipment[busy_min]),
+    SUMX(Equipment,
+        Equipment[tools] * (RELATED(Runs[horizon_min]) - RELATED(Runs[warmup_min]))
+    )
+)
+
+Mean Queue Minutes Started = DIVIDE(SUM(Equipment[wait_min]), SUM(Equipment[starts]))
+
+// Use a single dataset selection on the capacity page.
+Direct HVM Load Ratio = DIVIDE(SUM(Capacity[demand_min_day]), SUM(Capacity[effective_min_day]))
+
+Forecast Direct HVM Load Plus10Pct = [Direct HVM Load Ratio] * 1.10
+
+Business Wafers per Week = AVERAGE(Business[throughput_wafers_week])
+
+Business Cycle Days =
+DIVIDE(
+    SUMX(Business, Business[cycle_time_days] * Business[completed_lots]),
+    SUM(Business[completed_lots])
+)
+
+Unfinished Lots per Replication =
+AVERAGEX(VALUES(Runs[run_id]), CALCULATE(SUM(Business[unfinished_lots])))
+
+// Wip[day] should be on the chart axis. Average totals across replication IDs.
+Daily WIP Lots = AVERAGEX(VALUES(Runs[run_id]), CALCULATE(SUM(Wip[lots])))
+
+Baseline Wafers per Week =
+CALCULATE([Throughput Wafers per Week], REMOVEFILTERS(Runs[scenario]), Runs[scenario] = "shared_priority")
+
+Throughput Change vs Baseline =
+DIVIDE([Throughput Wafers per Week] - [Baseline Wafers per Week], [Baseline Wafers per Week])

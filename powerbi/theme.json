@@ -1,0 +1,7 @@
+{
+  "name": "Semiconductor Capacity",
+  "dataColors": ["#168C9B", "#243F63", "#E69B38", "#8F6DB5", "#D96969", "#4B9B73"],
+  "background": "#EEF3F8",
+  "foreground": "#152A43",
+  "tableAccent": "#168C9B"
+}

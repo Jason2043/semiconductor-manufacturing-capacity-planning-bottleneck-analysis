@@ -1,0 +1,38 @@
+[
+  {
+    "dataset": "HVLM",
+    "file": "SMT_2020_Model_Data_-_HVLM.xlsx",
+    "sha256": "11c5cc9f477eafcbb1d37abf2a6802eade5964a95fa1b1fd3351ddce841c1a18",
+    "source_rows": 1401,
+    "engineering_releases": 0,
+    "counter_pm_events_omitted": 213,
+    "origin_excel_serial": 43101.0
+  },
+  {
+    "dataset": "LVHM",
+    "file": "SMT_2020_Model_Data_-_LVHM.xlsx",
+    "sha256": "c5248562868456761e287a9548906568dcccc7cdb22959410bdb64c0ad3b371f",
+    "source_rows": 171586,
+    "engineering_releases": 0,
+    "counter_pm_events_omitted": 213,
+    "origin_excel_serial": 43101.0
+  },
+  {
+    "dataset": "HVLM_E",
+    "file": "SMT_2020_Model_Data_-_HVLM_E.xlsx",
+    "sha256": "f173062104e310e5b7a92affd3aab88d9b9496fcd7da780583846b96970e36df",
+    "source_rows": 18706,
+    "engineering_releases": 16720,
+    "counter_pm_events_omitted": 213,
+    "origin_excel_serial": 43101.0
+  },
+  {
+    "dataset": "LVHM_E",
+    "file": "SMT_2020_Model_Data_-_LVHM_E.xlsx",
+    "sha256": "1620611da6afcf3b22066a2b2d1e88a2beb262ebcd1fe80c00850ede5e660a77",
+    "source_rows": 206663,
+    "engineering_releases": 33438,
+    "counter_pm_events_omitted": 213,
+    "origin_excel_serial": 43101.0
+  }
+]
