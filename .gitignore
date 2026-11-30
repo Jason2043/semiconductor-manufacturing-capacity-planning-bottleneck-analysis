@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+data/raw/*.xlsx
+outputs/*.db
+outputs/*.db-*
+outputs/run_configuration.json
